@@ -1,0 +1,32 @@
+# OpenAI兼容API调用
+openai>=1.0.0
+
+# 阿里云百炼SDK（用于Paraformer ASR）
+dashscope>=1.14.0
+
+# 向量数据库
+faiss-cpu>=1.7.4
+
+# Web后端框架
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+
+# 视频/音频处理
+moviepy>=2.0.0
+
+# 视频帧提取
+opencv-python>=4.8.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 数值计算
+numpy>=1.24.0
+
+# 图像处理
+Pillow>=10.0.0
+
+# 认证
+bcrypt>=4.0.0
+python-jose[cryptography]>=3.3.0

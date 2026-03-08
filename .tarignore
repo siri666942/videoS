@@ -1,0 +1,32 @@
+# 项目打包忽略规则（tar --exclude-from 用）
+# 每行一个模式，不要在同一行写 # 注释（会破坏匹配）
+#
+# ---------- 打包命令（在项目根目录执行）-----------
+# 本地打 tar 包：
+#   tar cf videoS.tar --exclude-from=.tarignore .
+#
+# 从服务器打包并下载到本地（Git Bash，保存到桌面）：
+#   ssh ubuntu@118.195.155.25 "cd ~/projects/videoS && tar cf - --exclude-from=.tarignore ." > /c/Users/lenovo/Desktop/videoS.tar
+#
+# 解压到当前目录：
+#   tar -xf videoS.tar -C /path/to/videoS
+# ----------
+
+node_modules
+frontend/node_modules
+frontend/dist
+venv
+__pycache__
+.git
+.vscode
+.idea
+data
+logs
+.env
+.env.*
+*.pyc
+*.log
+*.mp4
+.DS_Store
+*.plan
+plans

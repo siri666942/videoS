@@ -1,0 +1,22 @@
+[Unit]
+Description=videoS - FastAPI
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/projects/videoS
+
+# 使用虚拟环境
+ExecStart=/home/ubuntu/projects/videoS/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+
+# 环境变量从 .env 加载（python-dotenv）
+Environment=PYTHONUNBUFFERED=1
+
+# 崩溃自动重启
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
