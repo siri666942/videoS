@@ -6,6 +6,10 @@ dashscope>=1.14.0
 
 # 向量数据库
 faiss-cpu>=1.7.4
+qdrant-client>=1.7.0
+
+# PostgreSQL 元数据
+psycopg2-binary>=2.9.0
 
 # Web后端框架
 fastapi>=0.100.0
@@ -21,6 +25,9 @@ opencv-python>=4.8.0
 # 环境变量管理
 python-dotenv>=1.0.0
 
+# HTTP 请求
+requests>=2.28.0
+
 # 数值计算
 numpy>=1.24.0
 
@@ -30,3 +37,6 @@ Pillow>=10.0.0
 # 认证
 bcrypt>=4.0.0
 python-jose[cryptography]>=3.3.0
+
+# 本地模型（可选，pip install -r requirements-local.txt；未安装时自动回退 API）
+# 见 requirements-local.txt

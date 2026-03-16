@@ -155,7 +155,7 @@ class ContentChunker:
                 content_type="visual",
                 text=description,
                 metadata={
-                    "source": "vlm",
+                    "source": "multimodal",
                     "frame_path": frame.image_path,
                     "frame_index": frame.frame_index,
                     "duration": processed_video.duration

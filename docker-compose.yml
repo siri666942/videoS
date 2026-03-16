@@ -1,0 +1,77 @@
+# videoS - Docker Compose 编排
+# 用法: docker compose up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: videos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: videos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-videos}
+      POSTGRES_DB: videos
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U videos"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:v1.12
+    container_name: videos-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  videos:
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # 默认启用本地模型（先本地，失败回退 API）
+      args:
+        WITH_LOCAL_MODELS: "1"
+    image: videos:latest
+    container_name: videos
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - DATABASE_URL=postgresql://videos:${POSTGRES_PASSWORD:-videos}@postgres:5432/videos
+      - QDRANT_URL=http://qdrant:6333
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env
+    volumes:
+      # 持久化：用户数据、索引、导出
+      - videos-data:/app/data
+      # 本地模型缓存（本机打包传过去时用 bind mount: ./models_cache:/app/models_cache）
+      - ./models_cache:/app/models_cache
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  videos-data:
+  postgres-data:
+  qdrant-data:

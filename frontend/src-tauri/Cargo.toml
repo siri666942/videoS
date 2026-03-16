@@ -1,0 +1,18 @@
+[package]
+name = "videos"
+[lib]
+name = "videos_lib"
+version = "1.0.0"
+description = "videoS - 智能视频内容检索"
+authors = ["videoS"]
+license = "MIT"
+repository = ""
+edition = "2021"
+rust-version = "1.70"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"

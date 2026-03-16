@@ -1,0 +1,7 @@
+# 本地模型依赖（Embedding + ASR）
+# 安装: pip install -r requirements-local.txt
+# 未安装时自动回退到 API，不影响主流程
+# Windows 用户若 cn-clip 安装失败，可只装 faster-whisper 和 torch
+faster-whisper>=1.0.0
+torch>=2.0.0
+cn-clip>=1.6.0

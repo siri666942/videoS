@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, Play, Download, Sparkles } from 'lucide-react'
-import { apiRequest } from '../api/client'
+import { apiRequest, apiUpload, getFullUrl } from '../api/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
@@ -110,8 +110,7 @@ export default function SearchTab() {
     apiRequest(`/api/video/${encodeURIComponent(videoName)}`)
       .then((res) => {
         if (res.success) {
-          const base = window.location.origin
-          const videoUrl = res.video_url.startsWith('http') ? res.video_url : base + res.video_url
+          const videoUrl = getFullUrl(res.video_url)
           setModal((prev) => (prev ? { ...prev, loading: false, videoUrl } : null))
         }
       })
@@ -127,16 +126,9 @@ export default function SearchTab() {
       formData.append('video_name', videoName)
       formData.append('start_time', startTime)
       formData.append('end_time', endTime)
-      const token = localStorage.getItem('videoS_token')
-      const res = await fetch('/api/export-clip', {
-        method: 'POST',
-        body: formData,
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.detail || '导出失败')
+      const data = await apiUpload('/api/export-clip', formData)
       if (data.download_url) {
-        const url = data.download_url.startsWith('http') ? data.download_url : window.location.origin + data.download_url
+        const url = getFullUrl(data.download_url)
         const a = document.createElement('a')
         a.href = url
         a.download = data.filename

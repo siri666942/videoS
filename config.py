@@ -3,10 +3,31 @@
 统一管理API配置和应用参数
 """
 import os
+import sys
 from dotenv import load_dotenv
 
-# 加载.env文件中的环境变量
-load_dotenv()
+
+def _get_base_dir():
+    """获取应用根目录：exe 模式下为 exe 所在目录，否则为项目根目录"""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+_BASE_DIR = _get_base_dir()
+
+# 加载.env文件（优先 exe 同目录）
+load_dotenv(os.path.join(_BASE_DIR, ".env"))
+
+
+def use_postgres() -> bool:
+    """是否启用 PostgreSQL 元数据"""
+    return bool(os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL"))
+
+
+def use_qdrant() -> bool:
+    """是否启用 Qdrant 向量存储"""
+    return bool(os.getenv("QDRANT_URL") or os.getenv("QDRANT_HOST"))
 
 
 class Config:
@@ -21,7 +42,8 @@ class Config:
     
     # 模型名称
     EMBEDDING_MODEL = "text-embedding-v4"
-    VLM_MODEL = "qwen-vl-max"  # 视觉语言模型
+    MULTIMODAL_EMBEDDING_MODEL = "multimodal-embedding-v1"  # 多模态（文本+图片）统一向量化
+    VLM_MODEL = "qwen-vl-max"  # 视觉语言模型（仅用于生成画面描述展示）
     ASR_MODEL = "paraformer-v2"  # 语音识别模型
     
     # 视频处理参数
@@ -31,13 +53,19 @@ class Config:
     # 向量数据库参数
     EMBEDDING_DIMENSION = 1024  # text-embedding-v4的向量维度
     TOP_K_RESULTS = 10  # 检索返回的结果数量
+
+    # 本地模型路径（始终先本地，失败则回退 API）
+    MODELS_CACHE_DIR = os.path.join(_BASE_DIR, "models_cache")
+    WHISPER_MODEL_SIZE = "small"  # tiny/base/small/medium/large-v3
+    CHINESE_CLIP_MODEL = "ViT-H-14"  # 1024 维
     
     # 文件路径
-    DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+    DATA_DIR = os.path.join(_BASE_DIR, "data")
     VIDEOS_DIR = os.path.join(DATA_DIR, "videos")
     INDEX_DIR = os.path.join(DATA_DIR, "index")
     TEMP_DIR = os.path.join(DATA_DIR, "temp")
     EXPORTS_DIR = os.path.join(DATA_DIR, "exports")
+    MONITOR_DB_PATH = os.path.join(DATA_DIR, "monitor.db")
 
     # 认证
     JWT_SECRET = os.getenv("JWT_SECRET", "change-me-in-production")

@@ -1,4 +1,4 @@
-# Python
+# ==================== Python ====================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -25,17 +25,18 @@ MANIFEST
 
 # 虚拟环境
 venv/
+.venv/
 env/
 ENV/
 env.bak/
 venv.bak/
 
-# 环境变量文件（包含API Key）
+# ==================== 环境与密钥 ====================
 .env
 .env.local
 .env.*.local
 
-# 数据目录（包含视频、索引、临时文件、导出文件）
+# ==================== 数据与媒体 ====================
 data/
 *.mp4
 *.avi
@@ -44,49 +45,53 @@ data/
 *.wav
 *.mp3
 
-# IDE配置
+# 本地模型缓存（体积大，部署时单独传）
+models_cache/
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# ==================== 前端 / Tauri ====================
+frontend/node_modules/
+frontend/dist/
+frontend/src-tauri/target/
+
+# ==================== 构建产物 ====================
+release/*.zip
+release/videoS-*/
+tauri_build_log.txt
+
+# ==================== IDE ====================
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 *~
-.DS_Store
 
-# 日志文件
-*.log
-logs/
-
-# 临时文件
+# ==================== 临时与日志 ====================
 *.tmp
 *.temp
 temp/
 tmp/
+*.log
+logs/
 
-# 操作系统文件
+# ==================== 操作系统 ====================
 Thumbs.db
 .DS_Store
 desktop.ini
 
-# 测试覆盖率
+# ==================== 测试与工具 ====================
 .coverage
 htmlcov/
 .pytest_cache/
 .tox/
 
-# Jupyter Notebook
+# ==================== 其他 ====================
 .ipynb_checkpoints
-
-# pyenv
 .python-version
-
-# 项目特定
 *.plan
 plans/
-
-# 前端依赖
-frontend/node_modules/
-frontend/dist/
-
-#视频文件
-data/videos/
-*.mp4

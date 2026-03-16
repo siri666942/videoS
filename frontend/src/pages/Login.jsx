@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Video } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { apiRequest } from '../api/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,16 +25,10 @@ export default function Login() {
     }
     setLoading(true)
     try {
-      const res = await fetch('/api/auth/login', {
+      const data = await apiRequest('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       })
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        throw new Error(data.detail || '登录失败')
-      }
-      const data = await res.json()
       login(data.access_token, data.user)
       navigate('/', { replace: true })
     } catch (err) {

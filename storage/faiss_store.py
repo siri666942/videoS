@@ -78,7 +78,8 @@ class FAISSStore:
     def add_chunks(
         self,
         chunks: List[ContentChunk],
-        embeddings: List[List[float]]
+        embeddings: List[List[float]],
+        chunk_ids: List[str] = None,
     ):
         """
         添加内容片段和对应的向量到索引

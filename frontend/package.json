@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "tauri": "node scripts/tauri-wrap.js",
+    "tauri:dev": "node scripts/tauri-wrap.js dev",
+    "tauri:build": "node scripts/tauri-wrap.js build",
+    "tauri:win": "powershell -ExecutionPolicy Bypass -File ./scripts/tauri-build.ps1",
+    "tauri:icon": "tauri icon src-tauri/app-icon.png",
+    "icon:prepare": "powershell -ExecutionPolicy Bypass -File ./scripts/prepare-icon.ps1",
+    "icon:prepare:mac": "bash ./scripts/prepare-icon.sh"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",
@@ -28,6 +35,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2",
     "@vitejs/plugin-react": "^4.2.0",
     "vite": "^5.0.0"
   }

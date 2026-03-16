@@ -1,4 +1,5 @@
-import { Search, Upload, BarChart3, Settings, LogOut, Menu, Video } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Search, Upload, BarChart3, Settings, LogOut, Menu, Video, Activity } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -7,6 +8,7 @@ const navItems = [
   { id: 'upload', label: '上传构建', icon: Upload },
   { id: 'stats', label: '统计概览', icon: BarChart3 },
   { id: 'settings', label: '系统设置', icon: Settings },
+  { id: 'monitor', label: '监控后台', icon: Activity, link: '/monitor' },
 ]
 
 export default function Sidebar({ currentTab, onTabChange, onLogout }) {
@@ -28,7 +30,25 @@ export default function Sidebar({ currentTab, onTabChange, onLogout }) {
       <nav className="flex flex-1 flex-col gap-0.5 p-2">
         {navItems.map((item) => {
           const Icon = item.icon
-          const isActive = currentTab === item.id
+          const isActive = item.link ? false : currentTab === item.id
+          const content = (
+            <>
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="max-md:text-xs">{item.label}</span>
+            </>
+          )
+          if (item.link) {
+            return (
+              <Link key={item.id} to={item.link}>
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start gap-3 font-normal max-md:px-2 max-md:gap-2"
+                >
+                  {content}
+                </Button>
+              </Link>
+            )
+          }
           return (
             <Button
               key={item.id}
@@ -39,8 +59,7 @@ export default function Sidebar({ currentTab, onTabChange, onLogout }) {
               )}
               onClick={() => onTabChange(item.id)}
             >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span className="max-md:text-xs">{item.label}</span>
+              {content}
             </Button>
           )
         })}
