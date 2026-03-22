@@ -1,0 +1,92 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import { Video } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import { useAuthActions } from '@/features/auth/hooks/useAuthActions'
+import { Button } from '@/shared/ui/button'
+import { Input } from '@/shared/ui/input'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
+
+export default function Login() {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const { loading, error, setError, login: loginAction } = useAuthActions()
+  const { login } = useAuth()
+  const navigate = useNavigate()
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    if (username !== 'y' && !password.trim()) {
+      setError('请输入密码')
+      return
+    }
+    try {
+      const data = await loginAction(username, password)
+      login(data.access_token, data.user)
+      navigate('/', { replace: true })
+    } catch {}
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-violet-950/90 via-background to-background p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="w-full max-w-md"
+      >
+        <Card className="glass-card border-border/50 bg-card/50 shadow-xl backdrop-blur-xl">
+          <CardHeader className="space-y-1 text-center">
+            <CardTitle className="flex items-center justify-center gap-2 text-2xl text-foreground">
+              <Video className="h-7 w-7" />
+              videoS
+            </CardTitle>
+            <CardDescription>登录以继续使用智能视频检索</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Input
+                  type="text"
+                  placeholder="用户名"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  className="h-11"
+                />
+              </div>
+              <div className="space-y-2">
+                <Input
+                  type="password"
+                  placeholder="密码"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required={username !== 'y'}
+                  className="h-11"
+                />
+              </div>
+              {error && (
+                <p className="text-sm text-destructive">{error}</p>
+              )}
+              <Button
+                type="submit"
+                className="gradient-btn h-11 w-full"
+                disabled={loading}
+              >
+                {loading ? '登录中...' : '登录'}
+              </Button>
+            </form>
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              还没有账号？{' '}
+              <Link to="/register" className="font-medium text-primary underline-offset-4 hover:underline">
+                注册
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  )
+}

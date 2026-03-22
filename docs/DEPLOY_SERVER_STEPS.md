@@ -11,7 +11,7 @@
 ```powershell
 cd c:\项目代码\videoS
 .\venv\Scripts\Activate.ps1
-python scripts/download_models.py
+python scripts/setup/download_models.py
 ```
 
 确保 `models_cache/` 目录下有：
@@ -24,7 +24,7 @@ PowerShell 自带的 `Compress-Archive` 有约 2GB 限制，项目+模型会超�
 
 ```powershell
 cd c:\项目代码\videoS
-.\scripts\pack_for_server.ps1
+.\scripts\release\pack_for_server.ps1
 ```
 
 - 若已安装 **7-Zip**：会生成 `c:\项目代码\videoS-server.zip`
@@ -38,8 +38,8 @@ cd c:\项目代码\videoS
 在项目根目录创建 `.env`，至少包含：
 
 ```env
-JWT_SECRET=随机字符串
-DASHSCOPE_API_KEY=sk-xxxxxxxx
+AUTH_JWT_SECRET=随机字符串
+MODEL_DASHSCOPE_API_KEY=sk-xxxxxxxx
 ```
 
 打包脚本会包含项目中的 `.env.example`，服务器上解压后需复制为 `.env` 并填入实际值。
@@ -82,8 +82,8 @@ nano .env   # 或 vim
 ```
 
 必填项：
-- `JWT_SECRET`：随机字符串
-- `DASHSCOPE_API_KEY`：阿里云 API Key（本地模型失败时回退用）
+- `AUTH_JWT_SECRET`：随机字符串
+- `MODEL_DASHSCOPE_API_KEY`：阿里云 API Key（本地模型失败时回退用）
 
 可选：
 - `POSTGRES_PASSWORD`：PostgreSQL 密码，不填默认 `videos`
@@ -119,8 +119,8 @@ curl http://localhost:8000/docs
 
 | 步骤 | 位置 | 操作 |
 |------|------|------|
-| 1 | 本机 | `python scripts/download_models.py` |
-| 2 | 本机 | `.\scripts\pack_for_server.ps1` |
+| 1 | 本机 | `python scripts/setup/download_models.py` |
+| 2 | 本机 | `.\scripts\release\pack_for_server.ps1` |
 | 3 | 本机 | `scp videoS-server.zip user@IP:/path/` |
 | 4 | 服务器 | `unzip videoS-server.zip` 或 `tar -xzvf ...` |
 | 5 | 服务器 | `cd videoS`，`cp .env.example .env`，编辑 `.env` |
@@ -133,7 +133,7 @@ curl http://localhost:8000/docs
 
 ### 压缩报错 "Stream was too long"
 
-项目+模型超过 2GB，`Compress-Archive` 不支持。解决：安装 7-Zip 后重新运行 `.\scripts\pack_for_server.ps1`。
+项目+模型超过 2GB，`Compress-Archive` 不支持。解决：安装 7-Zip 后重新运行 `.\scripts\release\pack_for_server.ps1`。
 
 ### 服务器没有 models_cache 怎么办？
 

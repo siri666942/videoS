@@ -9,7 +9,7 @@ Group=ubuntu
 WorkingDirectory=/home/ubuntu/projects/videoS
 
 # 使用虚拟环境
-ExecStart=/home/ubuntu/projects/videoS/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+ExecStart=/home/ubuntu/projects/videoS/venv/bin/uvicorn backend.main:app --host 0.0.0.0 --port 8000
 
 # 环境变量从 .env 加载（python-dotenv）
 Environment=PYTHONUNBUFFERED=1
