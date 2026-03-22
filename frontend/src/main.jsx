@@ -1,19 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import App from './App'
-import { ApiConfigProvider } from './context/ApiConfigContext'
-import { AuthProvider } from './context/AuthContext'
+import App from '@/app/App'
+import { AppProviders } from '@/app/providers/AppProviders'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <ApiConfigProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </ApiConfigProvider>
-    </BrowserRouter>
+    <AppProviders>
+      <App />
+    </AppProviders>
   </React.StrictMode>,
 )

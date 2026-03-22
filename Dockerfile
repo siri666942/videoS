@@ -33,11 +33,7 @@ RUN if [ "$WITH_LOCAL_MODELS" = "1" ] && [ -f requirements-local.txt ]; then \
     fi
 
 # 复制后端代码
-COPY app.py auth.py config.py ./
-COPY models/ models/
-COPY processing/ processing/
-COPY storage/ storage/
-COPY monitoring/ monitoring/
+COPY backend/ backend/
 COPY scripts/ scripts/
 
 # 复制前端构建产物
@@ -49,4 +45,4 @@ RUN mkdir -p /app/data/videos /app/data/index /app/data/temp /app/data/exports
 ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

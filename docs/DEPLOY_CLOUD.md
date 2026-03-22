@@ -6,26 +6,16 @@
 
 桌面 App 使用 Tauri 时，WebView 的 Origin 为 `tauri://localhost` 或类似值。若同时提供网页版，需允许以下来源：
 
-在 `app.py` 中，当前 CORS 配置为：
+当前后端通过 `backend/core/settings.py` 从 `.env` 读取 CORS 配置，并在 `backend/main.py` 中生效。推荐直接在 `.env` 中设置：
 
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # 开发时可放宽，生产建议指定域名
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+```env
+APP_CORS_ORIGINS=["https://your-frontend.example.com","tauri://localhost","http://localhost:5173"]
 ```
 
-**生产环境建议**：将 `allow_origins` 改为具体列表，例如：
+也可使用逗号分隔的简写：
 
-```python
-allow_origins=[
-    "https://your-frontend.example.com",  # 网页版域名
-    "tauri://localhost",                   # 桌面 App 开发
-    "http://localhost:5173",               # 本地开发
-],
+```env
+APP_CORS_ORIGINS=https://your-frontend.example.com,tauri://localhost,http://localhost:5173
 ```
 
 ## 二、HTTPS
@@ -97,11 +87,11 @@ Caddy 会自动申请与续期 Let's Encrypt 证书。
 在服务器上配置 `.env`：
 
 ```
-DASHSCOPE_API_KEY=your-dashscope-api-key
-JWT_SECRET=your-random-secret-for-production
+MODEL_DASHSCOPE_API_KEY=your-dashscope-api-key
+AUTH_JWT_SECRET=your-random-secret-for-production
 ```
 
-确保 `JWT_SECRET` 在生产环境使用强随机值。
+确保 `AUTH_JWT_SECRET` 在生产环境使用强随机值。
 
 ## 六、启动后端
 
@@ -109,7 +99,7 @@ JWT_SECRET=your-random-secret-for-production
 # 使用 systemd
 sudo systemctl start videos
 # 或
-uvicorn app:app --host 0.0.0.0 --port 8000
+uvicorn backend.main:app --host 0.0.0.0 --port 8000
 ```
 
 ## 七、桌面 App 连接

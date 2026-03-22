@@ -26,7 +26,7 @@ for pkg in ['imageio', 'imageio_ffmpeg']:
     hiddenimports_extra += tmp[2]
 
 a = Analysis(
-    ['app.py'],
+    ['backend/main.py'],
     pathex=[ROOT],
     binaries=binaries_extra,
     datas=datas,
